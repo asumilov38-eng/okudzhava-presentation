@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Булат Окуджава - Авторская песня</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c5f2d;
+            --secondary-color: #97bc62;
+            --accent-color: #f4a261;
+            --text-dark: #2b2b2b;
+            --text-light: #ffffff;
+            --bg-light: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--text-light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 50px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: url('images/bg-forest.jpg') center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, 
+                rgba(0, 0, 0, 0.4) 0%, 
+                rgba(0, 0, 0, 0.6) 50%,
+                rgba(0, 0, 0, 0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease forwards;
+            text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 28px);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.3s forwards;
+            color: var(--secondary-color);
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.9s forwards;
+            box-shadow: 0 10px 30px rgba(151, 188, 98, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(151, 188, 98, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 20px;
+            height: 20px;
+            border-right: 3px solid white;
+            border-bottom: 3px solid white;
+            transform: rotate(45deg);
+            margin: 5px;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 56px);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        /* Biography Section */
+        .biography {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        }
+
+        .bio-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .bio-image {
+            position: relative;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .bio-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .bio-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .bio-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .bio-text {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .bio-text.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .bio-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .bio-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .timeline {
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-left: 30px;
+            border-left: 3px solid var(--secondary-color);
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: var(--accent-color);
+            min-width: 80px;
+        }
+
+        /* Songs Section */
+        .songs {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+        }
+
+        .songs-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .song-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .song-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .song-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(151, 188, 98, 0.2);
+            border-color: var(--secondary-color);
+        }
+
+        .song-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+        }
+
+        .song-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--secondary-color);
+        }
+
+        .song-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .song-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .song-quote {
+            font-style: italic;
+            color: var(--accent-color);
+            border-left: 3px solid var(--accent-color);
+            padding-left: 15px;
+            margin-top: 20px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /* Legacy Section */
+        .legacy {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            text-align: center;
+        }
+
+        .legacy-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .legacy-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .stat-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 16px;
+            color: #999;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .bio-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .songs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .legacy-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Parallax effect */
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/bg-forest.jpg') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">ОКУДЖАВА</div>
+        <ul class="nav-links">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#biography">Биография</a></li>
+            <li><a href="#songs">Песни</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#legacy">Наследие</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">БУЛАТ ОКУДЖАВА</h1>
+            <p class="hero-subtitle">Мастер авторской песни</p>
+            <p class="hero-description">
+                Поэт, композитор, прозаик и сценарист. Один из основоположников жанра авторской песни в СССР. 
+                Его творчество стало голосом целого поколения, символом искренности и правды.
+            </p>
+            <a href="#biography" class="cta-button">Узнать больше</a>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Biography Section -->
+    <section class="biography" id="biography">
+        <h2 class="section-title">Биография</h2>
+        <div class="bio-container">
+            <div class="bio-image">
+                <img src="images/okudzhava-1.jpg" alt="Булат Окуджава">
+            </div>
+            <div class="bio-text">
+                <h3>Ранние годы</h3>
+                <p>
+                    Булат Шалвович Окуджава родился 9 мая 1924 года в Москве в семье партийных работников. 
+                    Его отец, Шалва Степанович Окуджава, был грузинским дворянином и большевиком, а мать, 
+                    Астхик Степановна Налбандян, — армянкой.
+                </p>
+                <p>
+                    В 1937 году отец Булата был репрессирован и расстрелян, а мать отправлена в лагеря. 
+                    Эти трагические события детства навсегда оставили след в душе поэта.
+                </p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">1941</span>
+                        <div>
+                            <strong>Начало войны</strong>
+                            <p>В 17 лет добровольцем уходит на фронт. Участвует в обороне Москвы.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1943</span>
+                        <div>
+                            <strong>Демобилизация</strong>
+                            <p>После ранения демобилизован. Поступает на филологический факультет Тбилисского университета.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1956</span>
+                        <div>
+                            <strong>Первые песни</strong>
+                            <p>Начинает писать песни под гитару. Первые выступления в студенческой среде.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1960-е</span>
+                        <div>
+                            <strong>Признание</strong>
+                            <p>Становится одним из самых популярных бардов СССР. Концерты по всей стране.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1997</span>
+                        <div>
+                            <strong>Уход из жизни</strong>
+                            <p>12 июня скончался в Париже. Похоронен на Ваганьковском кладбище в Москве.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Songs Section -->
+    <section class="songs" id="songs">
+        <h2 class="section-title">Знаменитые песни</h2>
+        <div class="songs-grid">
+            <div class="song-card">
+                <div class="song-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </div>
+                <h3>Надежда</h3>
+                <p>
+                    Одна из самых известных песен Окуджавы, ставшая гимном надежды и веры в лучшее. 
+                    Написана в 1970-х годах.
+                </p>
+                <div class="song-quote">
+                    "Надежда — мой компас земной,<br>
+                    А удача — награда за смелость..."
+                </div>
+            </div>
+
+            <div class="song-card">
+                <div class="song-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 2v4H2v2h4v4h2V8h4V6H8V2H6zm12 0v4h-4v2h4v4h2V8h4V6h-4V2h-2zM2 14v2h4v4h2v-4h4v-2H8v-4H6v4H2zm16 0v2h-4v2h4v4h2v-4h4v-2h-4v-2h-2z"/>
+                    </svg>
+                </div>
+                <h3>Песенка о солдатских сапогах</h3>
+                <p>
+                    Трогательная баллада о войне, рассказывающая историю простых солдатских сапог, 
+                    прошедших через всю войну.
+                </p>
+                <div class="song-quote">
+                    "Сапоги мои скрипят,<br>
+                    Сапоги мои горят..."
+                </div>
+            </div>
+
+            <div class="song-card">
+                <div class="song-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        <path d="M0 0h24v24H0z" fill="none"/>
+                    </svg>
+                </div>
+                <h3>До свидания, мальчики</h3>
+                <p>
+                    Пронзительная песня о поколении, ушедшем на войну. Стала символом памяти о погибших.
+                </p>
+                <div class="song-quote">
+                    "До свидания, мальчики!<br>
+                    Мальчики, постарайтесь остаться людьми!"
+                </div>
+            </div>
+
+            <div class="song-card">
+                <div class="song-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3>Песенка об Арбате</h3>
+                <p>
+                    Лирическая композиция о любимом московском Арбате, месте, где рождалось творчество 
+                    многих поэтов и музыкантов.
+                </p>
+                <div class="song-quote">
+                    "Арбат, Арбат, ты мой Арбат,<br>
+                    Ты навсегда со мною рядом..."
+                </div>
+            </div>
+
+            <div class="song-card">
+                <div class="song-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h3>Молитва Франсуа Вийона</h3>
+                <p>
+                    Философская песня, основанная на стихах французского поэта XV века. 
+                    Размышления о жизни, смерти и вечности.
+                </p>
+                <div class="song-quote">
+                    "Отче наш, сущий на небесах,<br>
+                    Да святится имя Твое..."
+                </div>
+            </div>
+
+            <div class="song-card">
+                <div class="song-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                    </svg>
+                </div>
+                <h3>Песенка о моём друге</h3>
+                <p>
+                    Тёплая, дружеская песня о настоящих друзьях и верности. 
+                    Одна из самых исполняемых композиций.
+                </p>
+                <div class="song-quote">
+                    "Давайте восклицать,<br>
+                    Друг другом восхищаться..."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Фотогалерея</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/okudzhava-2.jpg" alt="Молодой Окуджава">
+                <div class="gallery-overlay">
+                    <h4>Молодые годы</h4>
+                    <p>Булат Окуджава в молодости</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/okudzhava-3.jpg" alt="С гитарой">
+                <div class="gallery-overlay">
+                    <h4>За гитарой</h4>
+                    <p>Классический образ барда</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/okudzhava-4.jpg" alt="Концерт">
+                <div class="gallery-overlay">
+                    <h4>На концерте</h4>
+                    <p>Выступление перед публикой</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/okudzhava-5.jpg" alt="Портрет">
+                <div class="gallery-overlay">
+                    <h4>Портрет</h4>
+                    <p>Фотография мастера</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy Section -->
+    <section class="legacy" id="legacy">
+        <h2 class="section-title">Наследие</h2>
+        <div class="legacy-content">
+            <p style="font-size: 20px; line-height: 1.8; margin-bottom: 40px;">
+                Булат Окуджава оставил после себя богатейшее наследие: более 200 песен, 
+                несколько романов, повестей и сборников стихов. Его творчество продолжает 
+                вдохновлять новые поколения слушателей и исполнителей.
+            </p>
+            
+            <div class="legacy-stats">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Песен написано</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Книг издано</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Лет творчества</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Влияние на культуру</div>
+                </div>
+            </div>
+
+            <p style="font-size: 18px; line-height: 1.8; font-style: italic; color: var(--secondary-color);">
+                "Мы не рабы, рабы не мы"<br>
+                — эти слова стали девизом целого поколения советской интеллигенции.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Презентация о Булате Окуджаве. Создал Андрей Шумилов.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Add delay for timeline items
+                    if (entry.target.classList.contains('timeline-item')) {
+                        const index = Array.from(entry.target.parentElement.children).indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 0.2}s`;
+                    }
+                    
+                    // Add delay for song cards
+                    if (entry.target.classList.contains('song-card')) {
+                        const index = Array.from(entry.target.parentElement.children).indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 0.15}s`;
+                    }
+                    
+                    // Add delay for gallery items
+                    if (entry.target.classList.contains('gallery-item')) {
+                        const index = Array.from(entry.target.parentElement.children).indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 0.1}s`;
+                    }
+                    
+                    // Add delay for stat items
+                    if (entry.target.classList.contains('stat-item')) {
+                        const index = Array.from(entry.target.parentElement.children).indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 0.2}s`;
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.section-title, .bio-image, .bio-text, .timeline-item, .song-card, .gallery-item, .stat-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPositionY = `${scrolled * 0.5}px`;
+            }
+        });
+
+        // Add hover sound effect simulation (visual feedback)
+        document.querySelectorAll('.song-card, .gallery-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Dynamic typing effect for hero title (optional enhancement)
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+            const text = heroTitle.textContent;
+            heroTitle.textContent = '';
+            let i = 0;
+            
+            function typeWriter() {
+                if (i < text.length) {
+                    heroTitle.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            
+            // Start typing after page load
+            window.addEventListener('load', () => {
+                setTimeout(typeWriter, 500);
+            });
+        }
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start) + '+';
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target + '+';
+                }
+            }
+            
+            updateCounter();
+        }
+
+        // Trigger counter animation when stats become visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.animated) {
+                    entry.target.dataset.animated = 'true';
+                    const number = entry.target.querySelector('.stat-number');
+                    const text = number.textContent;
+                    const value = parseInt(text);
+                    if (!isNaN(value)) {
+                        animateCounter(number, value);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+
+        console.log('🎵 Презентация о Булате Окуджаве загружена успешно!');
+        console.log('📁 Не забудьте создать папку images и добавить фотографии!');
+    </script>
+</body>
+</html>
